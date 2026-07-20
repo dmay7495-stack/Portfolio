@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PyCompta | Grand Livre Premium</title>
+    <link rel='stylesheet' type='text/css' media='screen' href='css/gr.css'>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+    .boutons-modal { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 25px; }
+    @media print {
+        * {
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+        body { 
+            background: white !important; 
+            color: black !important; 
+            overflow: visible !important;
+        }
+        .barre-laterale, .boite-recherche, button, .superposition-modale { 
+            display: none !important; 
+        }
+        .conteneur-application { 
+            width: 100% !important; 
+            height: auto !important; 
+            border: none !important; 
+            box-shadow: none !important; 
+            background: transparent !important;
+        }
+        .contenu-principal { 
+            padding: 0 !important; 
+            overflow: visible !important; 
+        }
+        .grille-grand-livre { 
+            display: block !important;
+        }
+        .ruban-resume {
+            display: flex !important;
+            gap: 15px !important;
+            margin-bottom: 20px !important;
+        }
+        .carte-resume { 
+            visibility: visible; 
+            background-color: white !important; 
+            color: black !important; 
+            border: 1px solid black !important;
+            box-shadow: none !important; 
+            padding: 10px !important;
+        }
+        .compte-t { 
+            border: 2px solid black !important; 
+            break-inside: avoid !important; /* Empêche le compte d'être coupé sur 2 pages */
+            page-break-inside: avoid !important;
+            margin-bottom: 25px !important; 
+            background: white !important;
+            border-radius: 0 !important; /* Optionnel : plus pro sur papier */
+        }
+        /* La barre horizontale du "T" */
+        .t-header { 
+            border-bottom: 2px solid black !important; 
+            color: black !important; 
+            background: #f8fafc !important; 
+            padding: 10px !important;
+            text-align: center !important;
+            font-weight: bold !important;
+        }
+        /* Le corps contenant le Débit et le Crédit */
+        .t-body { 
+            display: flex !important; 
+            min-height: auto !important;
+        }
+        .t-col { 
+            flex: 1 !important; 
+            padding: 10px !important; 
+            color: black !important;
+        }  
+        /* La barre verticale du "T" (Bordure droite de la colonne de gauche) */
+        .t-body .t-col:first-child {
+            border-right: 2px solid black !important;
+        }
+        /* Le pied de page avec le solde */
+        .solde-footer {
+            border-top: 2px solid black !important;
+            color: black !important;
+            padding: 10px !important;
+            background: #f8fafc !important;
+        }
+        .solde-tag {
+            color: black !important;
+            border: 1px solid black !important;
+            background: transparent !important;
+        }
+    }
+</style>
+</head>
+<body>
+    <div class="conteneur-application">
+        <div class="barre-laterale">
+            <div class="marque">PY COMPTA</div>
+            <nav class="menu-navigation">
+                <a href="taffe.html" class="element-navigation"><i class="fas fa-chart-pie"></i> Tableau de bord</a>
+                <a href="Factclient.html" class="element-navigation"><i class="fas fa-user-tie"></i> Factures Clients</a>
+                <a href="fact.html" class="element-navigation"><i class="fas fa-truck"></i> Fournisseurs</a>
+                <a href="Jour.html" class="element-navigation"><i class="fas fa-book-open"></i> Journaux</a>
+                <a href="gr.html" class="element-navigation actif"><i class="fas fa-layer-group"></i> Grand Livre</a>
+                <a href="balance.html" class="element-navigation"><i class="fas fa-scale-balanced"></i> Balance</a>
+                <a href="par.html" class="element-navigation bouton-parametres"><i class="fas fa-gears"></i> Paramètres</a>
+            </nav>
+        </div>
+        <main class="contenu-principal">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h1>GRAND LIVRE GÉNÉRAL</h1>
+                <div class="boite-recherche">
+                    <i class="fas fa-search" style="margin-right:10px; opacity:0.5;"></i>
+                    <input type="text" id="searchAccount" onkeyup="filterAccounts()" placeholder="Chercher un compte..." style="background:transparent; border:none; color:white; outline:none; width:100%;">
+                </div>
+            </div>
+            <div style="margin-bottom: 30px;">
+                <button class="carte-resume" onclick="window.print()" style="cursor:pointer; color:white; font-weight:800; width:auto; padding: 10px 20px; box-shadow: inset 4px 0 0 var(--accent-blue);">
+                    <i class="fas fa-print"></i> IMPRIMER PDF
+                </button>
+            </div>
+            <div class="ruban-resume">
+                <div class="carte-resume" style="background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(59, 130, 246, 0.05)); border-left: 4px solid var(--neon-blue); transition: 0.3s; box-shadow: inset 4px 0 0 var(--accent-blue)">
+                    <small>Total Débits</small>
+                    <div id="totalDebits">0 FC</div>
+                </div>
+                <div class="carte-resume" style="background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(139, 92, 246, 0.05)); border-left: 4px solid var(--neon-pink); transition: 0.3s; box-shadow: inset 4px 0 0 #8b5cf6">
+                    <small>Total Crédits</small>
+                    <div id="totalCredits">0 FC</div>
+                </div>
+                <div class="carte-resume">
+                    <small>Équilibre (D-C)</small>
+                    <div id="totalSolde">0 FC</div>
+                </div>
+            </div>
+            <div class="grille-grand-livre" id="ledgerContainer"></div>
+        </main>
+    </div>
+    <script src="js/gr.js"></script>
+</body>
+</html>

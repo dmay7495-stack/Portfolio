@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PyCompta | Etats Financiers OHADA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel='stylesheet' type='text/css' media='screen' href='css/et.css'>
+</head>
+<body>
+    <div style="position: absolute; top: 20px; left: 20px; z-index: 100;">
+    <button onclick="window.location.href='taffe.html'" class="bouton-retour">
+        <i class="fas fa-arrow-left"></i> RETOUR TABLEAU DE BORD
+    </button>
+</div>
+
+<style>
+    @media print { 
+        .bouton-retour { display: none; } 
+        .bouton-imprimer { display: none; } 
+        .onglets { display: none; }
+    }
+</style>
+<div class="conteneur">
+    <div class="actions-entete" style="font-weight: 800; font-style: italic; letter-spacing: -1px; text-transform: uppercase;">
+        <h1>Etats Financiers Annuels</h1>
+        <button class="bouton-imprimer" onclick="window.print()"><i class="fas fa-file-pdf"></i> EXPORTER</button>
+    </div>
+
+    <div class="onglets">
+        <button class="bouton-onglet" onclick="window.location.href='bilan.html'">Bilan</button>
+        <button class="bouton-onglet actif" onclick="window.location.href='resultat.html'">Compte de Résultat</button>
+    </div>
+
+    <div id="resultat" class="section-rapport actif">
+        <h3>Performance de l'Exercice</h3>
+        <table>
+            <thead><tr><th>Libellé du Poste</th><th class="valeur">Charges (-)</th><th class="valeur">Produits (+)</th></tr></thead>
+            <tbody id="bodyResultat"></tbody>
+            <tr class="ligne-total">
+                <td>RÉSULTAT NET</td>
+                <td colspan="2" id="valFinalResultat" class="valeur">0</td>
+            </tr>
+        </table>
+    </div>
+</div>
+
+<script src="js/et.js"></script>
+</body>
+</html>

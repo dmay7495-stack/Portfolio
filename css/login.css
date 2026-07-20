@@ -1,0 +1,182 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+    font-family: 'Plus Jakarta Sans', sans-serif; 
+}
+body {
+    background-image: url('bg.png'); 
+    background-size: cover;
+    background-position: center; 
+    background-repeat: no-repeat; 
+    background-attachment: fixed;
+    height: 100vh;
+    display: flex; 
+    align-items: center; 
+    justify-content: center;
+    overflow: hidden; 
+    color: #e2e8f0;
+    position: relative;
+}
+body.error-mode {
+    background: linear-gradient(-45deg, #450a0a, #7f1d1d, #450a0a);
+}
+/*CARTE DE CONNEXION*/
+.carte-connexion {
+    background: rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 30px;
+    width: 100%;
+    max-width: 420px; 
+    padding: 40px 30px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    position: relative;
+    z-index: 1; 
+    transition: transform 0.4s ease, opacity 0.4s ease;
+    animation: cardBreathe 6s infinite ease-in-out;
+}
+.zone-logo {
+    font-size: 38px;
+    font-weight: 800;
+    font-style: italic;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+    letter-spacing: -1px;
+    color: white;
+}
+#messageStatut {
+    font-size: 12px;
+    text-transform: uppercase;
+    color: #d9e88a;
+    margin-bottom: 35px;
+    letter-spacing: 1px;
+    font-weight: 600;
+}
+/* --- FORMULAIRE ET CHAMPS SÉLECTIONNÉS --- */
+.groupe-saisie { 
+    position: relative; 
+    margin-bottom: 25px; 
+}
+input {
+    width: 100%; 
+    padding: 16px 16px 16px 48px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 14px; 
+    color: white; 
+    font-size: 15px;
+    outline: none;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+input::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+}
+.groupe-saisie i {
+    position: absolute; 
+    left: 18px; 
+    top: 50%; 
+    transform: translateY(-50%);
+    color: rgba(255, 255, 255, 0.4); 
+    transition: all 0.3s ease;
+    font-size: 18px;
+}
+/* États au Focus */
+input:focus {
+    border-color: #8b5cf6;
+    background: rgba(255, 255, 255, 0.06);
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.25);
+    transform: translateY(-2px);
+}
+
+input:focus + i { 
+    color: #8b5cf6; 
+}
+/* Gestion des Erreurs */
+input.input-error {
+    border-color: #ff4d4d !important;
+    background: rgba(255, 77, 77, 0.08);
+    box-shadow: 0 0 15px rgba(255, 77, 77, 0.3);
+}
+input.input-error + i {
+     color: #ff4d4d; 
+}
+input.input-error::placeholder { 
+    color: rgba(255, 77, 77, 0.6);
+}
+.bouton-connexion.btn-error {
+    background: linear-gradient(45deg, #450a0a, #ff4d4d, #450a0a);
+    background-size: 300% 300%;
+    box-shadow: 0 8px 25px rgba(255, 77, 77, 0.4);
+    animation: gradientMove 4s infinite ease-in-out;
+}
+.bouton-connexion.btn-error:hover {
+    box-shadow: 0 12px 30px rgba(255, 77, 77, 0.6);
+}
+/* --- BOUTON PRINCIPAL --- */
+.bouton-connexion {
+    width: 100%; 
+    padding: 18px; 
+    margin-top: 10px;
+    background: linear-gradient(45deg, #3d0147, #cd3bde, #3d0147);
+    background-size: 300% 300%;
+    border: none; 
+    border-radius: 14px; 
+    color: white;
+    font-size: 15px;
+    letter-spacing: 1px;
+    font-weight: 800; 
+    cursor: pointer; 
+    transition: all 0.3s ease;
+    animation: gradientMove 4s infinite ease-in-out;
+    box-shadow: 0 8px 25px rgba(205, 59, 222, 0.3);
+}
+.bouton-connexion:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 12px 30px rgba(205, 59, 222, 0.5);
+    color: #fff;
+}
+.bouton-connexion:active {
+    transform: translateY(1px);
+}
+/* --- LIENS DE NAVIGATION --- */
+.lien-auth {
+    display: inline-block;
+    margin-top: 25px;
+    font-size: 13px;
+    color: #3b82f6;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+.lien-auth:hover {
+    color: #8b5cf6;
+}
+/* --- ANIMATIONS --- */
+@keyframes gradientMove {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+.shake { animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both; }
+@keyframes shake {
+    0% {
+        transform: translateX(0);
+    }
+    20% {
+        transform: translateX(-4px);
+    }
+    40% {
+        transform: translateX(4px);
+    }
+    60% {
+        transform: translateX(-4px);
+    }
+    80% {
+        transform: translateX(4px);
+    }
+    100% {
+        transform: translateX(0);
+    }
+}

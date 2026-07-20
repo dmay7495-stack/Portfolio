@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PyCompta | Liste des Comptes OHADA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel='stylesheet' type='text/css' media='screen' href='css/compte.css'>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="barre-superieure">
+        <a href="par.html" class="bouton-retour" style="text-decoration: none; display: inline-flex; align-items: center; gap: 10px;">
+            <i class="fas fa-arrow-left"></i> RETOUR TABLEAU DE BORD
+        </a>
+    </div>
+
+    <div class="conteneur" id="container">
+        <div class="contenu-principal">
+            <div class="actions-entete">
+                <h2>Liste des comptes 2018 OHADA</h2>
+            </div>
+            
+            <ul class="liste-comptes" id="listeComptesDOM">
+                <li><div class="bloc-gauche"><span class="code">10</span> <span class="titre">Capital</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">101</span> <span class="titre">Capital social</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">11</span> <span class="titre">Réserves</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">12</span> <span class="titre">Report à nouveau</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">13</span> <span class="titre">Résultat net de l'exercice</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">131</span> <span class="titre">Résultat net de l'exercice Bénéfices</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">139</span> <span class="titre">Résultat net de l'exercice Perte</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">14</span> <span class="titre">Subventions d'investissement</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">15</span> <span class="titre">Provisions réglementées et fonds assimilés</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">16</span> <span class="titre">Emprunts et dettes assimilées</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">162</span> <span class="titre">Emprunts et dettes auprès des établissements de crédit</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">17</span> <span class="titre">Dettes de crédit - bail et contrats assimilés</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">18</span> <span class="titre">Dettes liées à des participations et comptes de liaison</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">19</span> <span class="titre">Provisions financières pour risques et charges</span></div></li>
+
+                <li><div class="bloc-gauche"><span class="code">20</span> <span class="titre">Charges immobilisées</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">21</span> <span class="titre">Immobilisations incorporelles</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">211</span> <span class="titre">Frais de recherche et de développement</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">22</span> <span class="titre">Terrains</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">221</span> <span class="titre">Terrains agricoles et forestiers</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">23</span> <span class="titre">Bâtiments, installations techniques et agencements</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">24</span> <span class="titre">Matériel</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">241</span> <span class="titre">Matériel et outillage industriel et commercial</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">244</span> <span class="titre">Matériel et mobilier</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">25</span> <span class="titre">Avances et acomptes versés sur immobilisations</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">26</span> <span class="titre">Titres de participation</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">27</span> <span class="titre">Autres immobilisations financières</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">28</span> <span class="titre">Amortissements</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">29</span> <span class="titre">Provisions pour dépréciation</span></div></li>
+
+                <li><div class="bloc-gauche"><span class="code">31</span> <span class="titre">Marchandises</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">311</span> <span class="titre">Marchandises a</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">32</span> <span class="titre">Matières premières et fournitures liées</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">33</span> <span class="titre">Autres approvisionnements</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">34</span> <span class="titre">Produits en cours</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">35</span> <span class="titre">Services en cours</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">36</span> <span class="titre">Produits finis</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">37</span> <span class="titre">Produits intermédiaires et résiduels</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">38</span> <span class="titre">Stocks en cours de route</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">39</span> <span class="titre">Dépréciations des stocks</span></div></li>
+
+                <li><div class="bloc-gauche"><span class="code">40</span> <span class="titre">Fournisseurs et comptes rattachés</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">401</span> <span class="titre">Fournisseurs, dettes en compte</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">41</span> <span class="titre">Clients et comptes rattachés</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">411</span> <span class="titre">Clients</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">42</span> <span class="titre">Personnel</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">43</span> <span class="titre">Organismes sociaux</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">44</span> <span class="titre">État et collectivités publiques</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">442</span> <span class="titre">État, autres impôts et taxes</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">443</span> <span class="titre">État, tva facturée</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">445</span> <span class="titre">État, tva récupérable</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">45</span> <span class="titre">Organismes internationaux</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">46</span> <span class="titre">Associés-groupe</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">47</span> <span class="titre">Débiteurs et créditeurs divers</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">48</span> <span class="titre">Créances et dettes hors activités ordinaires (h.a.o.)</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">49</span> <span class="titre">Dépréciations et risques provisionnés (tiers)</span></div></li>
+
+                <li><div class="bloc-gauche"><span class="code">50</span> <span class="titre">Titres de placement</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">51</span> <span class="titre">Valeurs à encaisser</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">52</span> <span class="titre">Banques</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">521</span> <span class="titre">Banques locales</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">53</span> <span class="titre">Établissements financiers et assimilés</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">54</span> <span class="titre">Instruments de trésorerie</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">56</span> <span class="titre">Banques, crédits de trésorerie et d'escompte</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">57</span> <span class="titre">Caisse</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">571</span> <span class="titre">Caisse siège social</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">58</span> <span class="titre">Régies d'avances, accréditifs et virements internes</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">59</span> <span class="titre">Dépréciations et risques provisionnés</span></div></li>
+
+                <li><div class="bloc-gauche"><span class="code">60</span> <span class="titre">Achats et variations de stocks</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">601</span> <span class="titre">Achats de marchandises</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">61</span> <span class="titre">Transports</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">611</span> <span class="titre">Transports sur achats</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">62</span> <span class="titre">Services extérieurs a</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">63</span> <span class="titre">Services extérieurs b</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">64</span> <span class="titre">Impôts et taxes</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">65</span> <span class="titre">Autres charges</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">66</span> <span class="titre">Charges de personnel</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">661</span> <span class="titre">Rémunérations directes versées au personnel national</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">67</span> <span class="titre">Frais financiers et charges assimilées</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">68</span> <span class="titre">Dotations aux amortissements</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">69</span> <span class="titre">Dotations aux provisions</span></div></li>
+
+                <li><div class="bloc-gauche"><span class="code">70</span> <span class="titre">Ventes</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">701</span> <span class="titre">Ventes de marchandises</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">702</span> <span class="titre">Ventes de produits finis</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">707</span> <span class="titre">Produits accessoires</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">71</span> <span class="titre">Subventions d'exploitation</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">72</span> <span class="titre">Production immobilisée</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">73</span> <span class="titre">Variations de stocks de biens et services</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">75</span> <span class="titre">Autres produits</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">77</span> <span class="titre">Revenus financiers et assimilés</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">78</span> <span class="titre">Transferts de charges</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">79</span> <span class="titre">Reprises de provisions</span></div></li>
+
+                <li><div class="bloc-gauche"><span class="code">81</span> <span class="titre">Valeurs comptables des cessions d'immobilisations</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">82</span> <span class="titre">Produits des cessions d'immobilisations</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">83</span> <span class="titre">Charges hors activités ordinaires</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">84</span> <span class="titre">Produits hors activités ordinaires</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">85</span> <span class="titre">Dotations hors activités ordinaires</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">86</span> <span class="titre">Reprises hors activités ordinaires</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">87</span> <span class="titre">Participation des travailleurs</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">88</span> <span class="titre">Subventions d'équilibre</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">89</span> <span class="titre">Impôts sur le résultat</span></div></li>
+
+                <li><div class="bloc-gauche"><span class="code">90</span> <span class="titre">Engagements obtenus et accordés</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">91</span> <span class="titre">Contreparties des engagements</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">92</span> <span class="titre">Comptes réfléchis</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">93</span> <span class="titre">Comptes de reclassements</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">94</span> <span class="titre">Comptes de coûts</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">95</span> <span class="titre">Comptes de stocks</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">96</span> <span class="titre">Comptes d'écarts sur coûts préétablis</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">97</span> <span class="titre">Comptes de différences de traitement comptable</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">98</span> <span class="titre">Comptes de résultats</span></div></li>
+                <li><div class="bloc-gauche"><span class="code">99</span> <span class="titre">Comptes de liaisons internes</span></div></li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
